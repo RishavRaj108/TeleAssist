@@ -104,12 +104,11 @@ def ask(
     context = _format_docs_with_citations(scored_docs)
 
     llm = ChatGroq(
-        model="qwen/qwen3-32b",
-        temperature=0,
-        max_tokens=None,
-        reasoning_format="parsed",
-        timeout=None,
-        max_retries=2,
+    model="qwen/qwen3.6-27b",
+    temperature=0,
+    max_tokens=None,
+    timeout=None,
+    max_retries=2,
     )
 
     prompt = ChatPromptTemplate.from_messages([
