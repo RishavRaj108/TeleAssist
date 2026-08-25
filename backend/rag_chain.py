@@ -104,7 +104,7 @@ def ask(
     context = _format_docs_with_citations(scored_docs)
 
     llm = ChatGroq(
-    model="llama-3.3-70b-versatile",
+    model="openai/gpt-oss-120b",
     temperature=0,
     max_tokens=None,
     timeout=None,
@@ -133,7 +133,7 @@ def build_chain():
         if not scored_docs:
             return FALLBACK_MESSAGE
         context = _format_docs_with_citations(scored_docs)
-        llm = ChatGroq(model="qwen/qwen3-32b", temperature=0, reasoning_format="parsed")
+        llm = ChatGroq(model="openai/gpt-oss-120b", temperature=0)
         prompt = ChatPromptTemplate.from_messages([
             ("system", SYSTEM_PROMPT),
             ("human", "{question}"),
