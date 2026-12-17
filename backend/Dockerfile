@@ -23,7 +23,6 @@ COPY --chown=user . /app
 COPY --chown=user data/ /app/data/
  
 # Run ingest scripts then start the server
-# The ; true ensures server starts even if ingest already ran
 CMD python ingest_faq.py && \
     python ingest_tickets.py && \
     python ingest_pdf.py && \
